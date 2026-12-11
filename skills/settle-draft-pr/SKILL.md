@@ -26,10 +26,10 @@ If that context is not available (this skill is being run standalone), reconstru
 
 ## 4. PR Description
 
-Keep it to a one-line summary of the change plus this section:
+Include only the associated issue or ticket reference (when one exists; omit the line when none exists) plus this section — never a prose summary of what is being built:
 
 ```markdown
-<one sentence: what the change does>
+<associated issue or ticket reference>
 
 ## Review
 
@@ -54,5 +54,5 @@ The scanned SHA must equal the PR branch's current `HEAD`. Because `settle-comme
 | Recording a stale review | Recording round-3 findings when a later commit already landed | Re-scan whenever the recorded SHA differs from `HEAD` |
 | Missing the scanned SHA | Recording findings without saying which commit they apply to | Always name the exact SHA in the `## Review` section |
 | Posting a PR comment | Publishing review results in the conversation timeline | Put them in the `## Review` section of the PR description |
-| Bloated description | Template sections, finding write-ups, or a review-process narrative | One sentence plus the `## Review` section |
+| Bloated description | Change summaries, template prose, finding write-ups, or a review-process narrative | Only the issue/ticket reference (when present) plus the `## Review` section |
 | Sending a Slack message | DMing the human the PR link | Return a Markdown link in the reply instead |
