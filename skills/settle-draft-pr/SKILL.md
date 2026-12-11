@@ -22,7 +22,8 @@ If that context is not available (this skill is being run standalone), reconstru
 1. **Write the body.** Use the shape in §4 and nothing more — no template, no What/Why/How essay. The commits already carry the detail.
 2. **Confirm the push.** Ask the user explicitly before pushing — this is the pipeline's one push, and it is what makes the PR visible to others.
 3. **Open the PR as a draft** (`gh pr create --draft --body-file ...`, or the GitHub MCP `create_pull_request` with `draft: true`). If a PR already exists, replace its `## Review` section and preserve everything else.
-4. **Return the link.** Reply with a single Markdown link to the PR — `[PR_title](PR_URL)` — and nothing else.
+4. **Post agent handoff notes as a comment** on the PR so other agents can understand intent and alignment (never put change summaries in the description, and never put review results in a comment).
+5. **Return the link.** Reply with a single Markdown link to the PR — `[PR_title](PR_URL)` — and nothing else.
 
 ## 4. PR Description
 
@@ -43,7 +44,7 @@ Use one `## Review` section. Replace an existing one rather than appending a dup
 
 The scanned SHA must equal the PR branch's current `HEAD`. Because `settle-comments-and-docs` normally commits after `settle-security`, load and execute `security-review` and `code-review` again whenever the recorded SHA differs from `HEAD`. Update the section with that result before creating or updating the PR.
 
-**Never post the security result as a PR comment or review.** Use the PR body through `gh pr create --body-file` / `gh pr edit --body-file`, or the GitHub MCP create/update pull-request tools. Do not use issue-comment or review-comment tools, and never run `code-review --comment`.
+**Never post the security result as a PR comment or review.** Use the PR body through `gh pr create --body-file` / `gh pr edit --body-file`, or the GitHub MCP create/update pull-request tools. Do not use issue-comment or review-comment tools for review results, and never run `code-review --comment`.
 
 ## 5. Common Mistakes
 
@@ -53,6 +54,6 @@ The scanned SHA must equal the PR branch's current `HEAD`. Because `settle-comme
 | Merging | Merging the PR once it's open | Out of scope — this skill stops at a draft PR |
 | Recording a stale review | Recording round-3 findings when a later commit already landed | Re-scan whenever the recorded SHA differs from `HEAD` |
 | Missing the scanned SHA | Recording findings without saying which commit they apply to | Always name the exact SHA in the `## Review` section |
-| Posting a PR comment | Publishing review results in the conversation timeline | Put them in the `## Review` section of the PR description |
+| Posting review results as a PR comment | Publishing review findings in the conversation timeline | Keep review results in the `## Review` section of the PR description; PR comments are only for agent handoff notes |
 | Bloated description | Change summaries, template prose, finding write-ups, or a review-process narrative | Only the issue/ticket reference (when present) plus the `## Review` section |
 | Sending a Slack message | DMing the human the PR link | Return a Markdown link in the reply instead |
